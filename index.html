@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>AI Skills Hub — Discover skills for AI agents</title>
+  <meta name="description" content="รวม AI Agent Skills จาก GitHub ค้นหา เลือกหมวดหมู่ และดาวน์โหลดได้ในที่เดียว">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#f7f7f5; --surface:#fff; --surface-2:#f0f0ed; --text:#171717;
+      --muted:#737373; --line:#e6e6e1; --accent:#171717; --accent-text:#fff;
+      --shadow:0 8px 30px rgba(0,0,0,.045); --green:#16834a;
+    }
+    [data-theme="dark"] {
+      color-scheme:dark; --bg:#101010; --surface:#191919; --surface-2:#242424;
+      --text:#f3f3f0; --muted:#a1a1a1; --line:#303030; --accent:#f3f3f0;
+      --accent-text:#111; --shadow:0 8px 30px rgba(0,0,0,.18); --green:#61cf91;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Anuphan",sans-serif;transition:background .2s,color .2s}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .brand{display:flex;align-items:center;gap:11px;padding-left:4px;font-weight:700;letter-spacing:-.3px}
+    .brand-mark{width:32px;height:32px;border-radius:10px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-family:"IBM Plex Mono";font-size:15px}
+    .nav-right{display:flex;align-items:center;gap:10px;padding-right:4px}
+    .nav-link{font-size:13px;color:var(--muted);padding:8px 10px}
+    .icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);cursor:pointer}
+    .hero{padding:72px 0 44px;max-width:780px}
+    .eyebrow{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#24a35a;display:inline-block}
+    h1{font-size:clamp(36px,6vw,62px);line-height:1.12;letter-spacing:-2px;margin:20px 0 16px;font-weight:600}
+    h1 span{color:var(--muted)}
+    .hero p{font-size:16px;line-height:1.9;color:var(--muted);max-width:650px;margin:0}
+    .stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+    .stat strong{font-family:"IBM Plex Mono";font-size:19px;display:block}
+    .stat small{color:var(--muted);font-size:12px}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 18px;flex-wrap:wrap}
+    .search-wrap{position:relative;flex:1;min-width:240px;max-width:440px}
+    .search-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+    .search{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 14px 0 43px;color:var(--text);outline:none}
+    .search:focus{border-color:var(--muted)}
+    .sort{height:46px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:0 13px}
+    .filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 18px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .filter{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer}
+    .filter.active{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 14px}
+    .section-head h2{font-size:18px;font-weight:600;margin:0}
+    .count{font-size:12px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;transition:transform .18s,border-color .18s;box-shadow:var(--shadow)}
+    .card:hover{transform:translateY(-2px);border-color:var(--muted)}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .repo-icon{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-family:"IBM Plex Mono";font-weight:600;font-size:14px;flex-shrink:0}
+    .category{font-size:11px;color:var(--muted);background:var(--surface-2);padding:5px 9px;border-radius:999px;white-space:nowrap}
+    .card h3{font-size:17px;margin:16px 0 4px;font-weight:600;letter-spacing:-.2px}
+    .repo{font-family:"IBM Plex Mono";font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+    .desc{font-size:13px;color:var(--muted);line-height:1.75;min-height:48px;margin:13px 0 16px}
+    .meta{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:11px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .meta span{display:flex;align-items:center;gap:5px}
+    .meta .stars{font-family:"IBM Plex Mono";color:var(--text)}
+    .actions{display:flex;gap:8px;margin-top:15px}
+    .btn{height:38px;border-radius:10px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+    .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);flex:1}
+    .btn:hover{opacity:.82}
+    .btn:disabled{opacity:.55;cursor:wait}
+    .empty{grid-column:1/-1;text-align:center;padding:55px 20px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+    .notice{margin:28px 0 60px;background:var(--surface-2);border:1px solid var(--line);padding:17px 18px;border-radius:13px;display:flex;gap:12px;color:var(--muted);font-size:12px;line-height:1.8}
+    .notice strong{color:var(--text)}
+    footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:11px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:10}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:700px){.wrap{width:min(100% - 28px,560px)}header{height:62px}.nav-link{display:none}.hero{padding:52px 0 34px}h1{letter-spacing:-1.4px}.grid{grid-template-columns:1fr}.desc{min-height:0}.toolbar{align-items:stretch}.search-wrap{max-width:none}.sort{width:100%}.stats{gap:22px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>AI Skills Hub</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="#library">คลัง Skills</a>
+      <a class="nav-link" href="https://github.com/topics/agent-skills" target="_blank" rel="noopener">Explore GitHub ↗</a>
+      <button class="icon-btn" id="themeToggle" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">◐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> OPEN SOURCE DIRECTORY</div>
+    <h1>Find the right skill.<br><span>Build something better.</span></h1>
+    <p>รวม AI Agent Skills ที่น่าสนใจจาก GitHub ไว้ในที่เดียว ค้นหา เลือกดูตามหมวดหมู่ และดาวน์โหลดไปทดลองใช้กับ AI Agent ของคุณได้ง่าย ๆ</p>
+    <div class="stats">
+      <div class="stat"><strong id="totalCount">10+</strong><small>Curated repositories</small></div>
+      <div class="stat"><strong>04</strong><small>Skill categories</small></div>
+      <div class="stat"><strong>GitHub</strong><small>Open source ecosystem</small></div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="toolbar">
+      <label class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input class="search" id="searchInput" type="search" placeholder="ค้นหา Skill, Repository หรือคำอธิบาย..." autocomplete="off">
+      </label>
+      <select class="sort" id="sortSelect" aria-label="เรียงลำดับ">
+        <option value="featured">เรียงตามรายการแนะนำ</option>
+        <option value="stars">GitHub Stars มากไปน้อย</option>
+        <option value="name">ชื่อ A–Z</option>
+      </select>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">ทั้งหมด</button>
+      <button class="filter" data-filter="coding">Coding & Development</button>
+      <button class="filter" data-filter="design">UI / UX Design</button>
+      <button class="filter" data-filter="productivity">Productivity</button>
+      <button class="filter" data-filter="official">Official</button>
+    </div>
+    <div class="section-head">
+      <h2>Explore skills</h2>
+      <span class="count" id="resultCount">กำลังโหลดข้อมูล...</span>
+    </div>
+    <div class="grid" id="skillGrid" aria-live="polite"></div>
+  </section>
+
+  <aside class="notice">
+    <span>ⓘ</span>
+    <div><strong>ข้อควรรู้ก่อนดาวน์โหลด</strong><br>ปุ่มดาวน์โหลดจะดาวน์โหลด Repository ทั้งชุดเป็นไฟล์ ZIP ไม่ใช่ติดตั้ง Skill ให้อัตโนมัติ แต่ละโปรเจกต์อาจมีวิธีติดตั้งต่างกัน ควรอ่านไฟล์ README และ SKILL.md ตรวจสอบแหล่งที่มาและเนื้อหาก่อนนำไปใช้งานเสมอ</div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>AI Skills Hub · A community-curated directory</span>
+    <span>ข้อมูล GitHub Stars อาจเปลี่ยนแปลงได้ · Not affiliated with GitHub</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const skills = [
+  {repo:"anthropics/skills",name:"Anthropic Skills",category:"official",label:"Official",icon:"A",desc:"ชุดตัวอย่าง Agent Skills จาก Anthropic สำหรับงานเอกสาร การสร้างงานนำเสนอ การออกแบบ และเวิร์กโฟลว์ต่าง ๆ。"},
+  {repo:"openai/skills",name:"OpenAI Skills",category:"official",label:"Official",icon:"O",desc:"คลัง Skills สำหรับ Codex และเวิร์กโฟลว์การทำงาน เช่น การพัฒนาแอปและการจัดการเอกสาร。"},
+  {repo:"mattpocock/skills",name:"Skills for Real Engineers",category:"coding",label:"Coding",icon:"M",desc:"ชุดทักษะสำหรับงานวิศวกรรมซอฟต์แวร์ ช่วยวางแผน ตรวจสอบ และพัฒนาคุณภาพโค้ด。"},
+  {repo:"obra/superpowers",name:"Superpowers",category:"coding",label:"Coding",icon:"S",desc:"ชุดกระบวนการทำงานแบบ Agentic สำหรับวางแผน แก้ปัญหา และพัฒนาซอฟต์แวร์เป็นขั้นตอน。"},
+  {repo:"nextlevelbuilder/ui-ux-pro-max-skill",name:"UI UX Pro Max",category:"design",label:"Design",icon:"U",desc:"Skill ด้านการออกแบบ UI/UX ช่วยเลือกแนวทางออกแบบ สี ฟอนต์ และระบบดีไซน์สำหรับหลายแพลตฟอร์ม。"},
+  {repo:"pbakaus/impeccable",name:"Impeccable",category:"design",label:"Design",icon:"I",desc:"เครื่องมือช่วยตรวจสอบและปรับปรุงประสบการณ์ผู้ใช้ รวมถึงรายละเอียดงานออกแบบส่วนหน้า。"},
+  {repo:"addyosmani/agent-skills",name:"Agent Skills",category:"coding",label:"Coding",icon:"A",desc:"แนวทางและ Skills สำหรับช่วยพัฒนา ตรวจสอบ และส่งมอบซอฟต์แวร์อย่างเป็นระบบ。"},
+  {repo:"vercel-labs/agent-skills",name:"Vercel Agent Skills",category:"coding",label:"Coding",icon:"V",desc:"ชุด Skills สำหรับการพัฒนาเว็บ โดยเฉพาะการทำงานกับ React และแนวทางของ Vercel。"},
+  {repo:"ComposioHQ/awesome-claude-skills",name:"Awesome Claude Skills",category:"productivity",label:"Productivity",icon:"C",desc:"รายการรวม Skills สำหรับ Claude เพื่อช่วยทำงานกับแอปและเวิร์กโฟลว์ด้านต่าง ๆ。"},
+  {repo:"google/skills",name:"Google Skills",category:"official",label:"Official",icon:"G",desc:"คลัง Agent Skills จาก Google สำหรับสร้างและทำงานกับแอปพลิเคชันและเทคโนโลยีของ Google。"}
+];
+
+const grid=document.getElementById("skillGrid");
+const search=document.getElementById("searchInput");
+const sort=document.getElementById("sortSelect");
+const resultCount=document.getElementById("resultCount");
+let activeFilter="all";
+let repoData={};
+
+const categoryNames={coding:"Coding & Development",design:"UI / UX Design",productivity:"Productivity",official:"Official"};
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function formatStars(n){
+  if(typeof n!=="number") return "กำลังโหลด";
+  return n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":n.toLocaleString("en-US");
+}
+function getVisible(){
+  const q=search.value.trim().toLowerCase();
+  let list=skills.filter(s=>(activeFilter==="all"||s.category===activeFilter) &&
+    (s.name+" "+s.repo+" "+s.desc+" "+s.label).toLowerCase().includes(q));
+  if(sort.value==="stars") list.sort((a,b)=>(repoData[b.repo]?.stargazers_count||0)-(repoData[a.repo]?.stargazers_count||0));
+  if(sort.value==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+function render(){
+  const list=getVisible();
+  resultCount.textContent=`${list.length} รายการ`;
+  if(!list.length){grid.innerHTML='<div class="empty">ไม่พบ Skill ที่ค้นหา<br><small>ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่น</small></div>';return;}
+  grid.innerHTML=list.map(s=>{
+    const data=repoData[s.repo]||{};
+    const stars=typeof data.stargazers_count==="number"?formatStars(data.stargazers_count):"กำลังโหลด";
+    const language=data.language||"Agent Skill";
+    return `<article class="card">
+      <div class="card-top"><div class="repo-icon">${escapeHTML(s.icon)}</div><span class="category">${escapeHTML(categoryNames[s.category])}</span></div>
+      <h3>${escapeHTML(s.name)}</h3>
+      <div class="repo">${escapeHTML(s.repo)}</div>
+      <p class="desc">${escapeHTML(s.desc)}</p>
+      <div class="meta">
+        <span class="stars">★ ${stars}</span>
+        <span>${escapeHTML(language)}</span>
+      </div>
+      <div class="actions">
+        <button class="btn primary download-btn" data-repo="${escapeHTML(s.repo)}">↓ ดาวน์โหลด ZIP</button>
+        <a class="btn" href="https://github.com/${encodeURIComponent(s.repo).replace("%2F","/")}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+async function loadRepoData(){
+  await Promise.all(skills.map(async s=>{
+    try{
+      const response=await fetch(`https://api.github.com/repos/${s.repo}`,{headers:{"Accept":"application/vnd.github+json"}});
+      if(response.ok) repoData[s.repo]=await response.json();
+    }catch(e){}
+  }));
+  render();
+}
+function showToast(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;toast.classList.add("show");
+  clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+grid.addEventListener("click",async event=>{
+  const btn=event.target.closest(".download-btn");
+  if(!btn)return;
+  const repo=btn.dataset.repo;
+  btn.disabled=true;btn.textContent="กำลังเตรียมไฟล์...";
+  try{
+    let data=repoData[repo];
+    if(!data){
+      const res=await fetch(`https://api.github.com/repos/${repo}`);
+      if(!res.ok)throw new Error("ไม่พบ Repository");
+      data=await res.json();repoData[repo]=data;
+    }
+    const branch=data.default_branch||"main";
+    const link=document.createElement("a");
+    link.href=`https://github.com/${repo}/archive/refs/heads/${encodeURIComponent(branch)}.zip`;
+    link.target="_blank";link.rel="noopener";link.download="";
+    document.body.appendChild(link);link.click();link.remove();
+    showToast("เปิดลิงก์ดาวน์โหลด ZIP แล้ว");
+  }catch(error){
+    showToast("โหลดข้อมูลไม่สำเร็จ ลองเปิด GitHub โดยตรง");
+  }finally{
+    btn.disabled=false;btn.textContent="↓ ดาวน์โหลด ZIP";
+  }
+});
+document.getElementById("filters").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-filter]");if(!btn)return;
+  activeFilter=btn.dataset.filter;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+  render();
+});
+search.addEventListener("input",render);
+sort.addEventListener("change",render);
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  const dark=document.documentElement.dataset.theme!=="dark";
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  document.querySelector('meta[name="theme-color"]').content=dark?"#101010":"#f7f7f5";
+  try{localStorage.setItem("ai-skills-theme",dark?"dark":"light")}catch(e){}
+});
+try{
+  const saved=localStorage.getItem("ai-skills-theme");
+  if(saved)document.documentElement.dataset.theme=saved;
+}catch(e){}
+document.getElementById("totalCount").textContent=skills.length+"+";
+render();
+loadRepoData();
+</script>
+</body>
+</html>
